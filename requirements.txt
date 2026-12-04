@@ -1,0 +1,15 @@
+fastapi==0.165.1
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.32
+boto3==1.44.18
+redis==8.2.0
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
+confluent-kafka==2.16.2
+pypdf==6.17.0
+PyJWT[crypto]==2.15.0
+httpx==0.29.0
+prometheus-client==0.26.0
+fastembed==0.9.1

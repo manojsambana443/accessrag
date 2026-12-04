@@ -1,0 +1,18 @@
+[project]
+name = "accessrag"
+version = "0.2.0"
+description = "Permission-aware RAG: Kafka ingestion, PII redaction, pgvector hybrid search with ACL filtering in SQL"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
