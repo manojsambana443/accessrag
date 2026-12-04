@@ -1,0 +1,34 @@
+image:
+  repository: <account>.dkr.ecr.ap-south-1.amazonaws.com/accessrag
+  tag: latest
+
+# IRSA role with s3:GetObject/PutObject/DeleteObject on the documents bucket (infra/terraform output)
+irsaRoleArn: ""
+
+env:
+  ACCESSRAG_ENV: prod
+  ACCESSRAG_AWS_REGION: ap-south-1
+  ACCESSRAG_S3_BUCKET: accessrag-documents-<account-id>   # terraform output "bucket"
+  ACCESSRAG_KAFKA_BOOTSTRAP: accessrag-kafka-kafka-bootstrap.kafka:9092   # Strimzi service in the cluster
+  ACCESSRAG_KAFKA_TOPIC: documents.events
+  ACCESSRAG_KAFKA_DLQ_TOPIC: documents.events.dlq
+  ACCESSRAG_LLM_PROVIDERS: groq,gemini
+  # Entra ID: https://login.microsoftonline.com/<tenant-id>/discovery/v2.0/keys
+  ACCESSRAG_JWT_JWKS_URL: ""
+
+# Synced from AWS Secrets Manager by External Secrets: DATABASE_URL, REDIS_URL, LLM keys
+existingSecret: accessrag-secrets
+
+api:
+  replicas: 2
+  resources:
+    requests: {cpu: 250m, memory: 768Mi}   # embedding + reranker models are loaded in the API too
+    limits: {memory: 1536Mi}
+
+worker:
+  minReplicas: 1
+  maxReplicas: 6          # no point going above the topic's partition count
+  lagThreshold: "20"
+  resources:
+    requests: {cpu: 500m, memory: 768Mi}
+    limits: {memory: 1536Mi}
