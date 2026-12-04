@@ -46,4 +46,4 @@ The sample set is small, and these are the deterministic test models. CI also ru
 
 ## Test suite
 
-44 tests, 29 of them against real Postgres with pgvector, plus a Kafka integration test against a real broker. All pass in CI on every push.
+44 tests, 15 of them against real Postgres with pgvector, plus a Kafka integration test against a real broker. All pass in CI on every push.
