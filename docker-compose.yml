@@ -1,0 +1,83 @@
+# Local stack. Redpanda speaks the Kafka protocol, MinIO speaks S3, so the same code runs
+# here and against MSK / S3 in AWS.
+x-app: &app
+  build: .
+  env_file: [.env]
+  environment:
+    ACCESSRAG_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/accessrag
+    ACCESSRAG_REDIS_URL: redis://redis:6379/0
+    ACCESSRAG_KAFKA_BOOTSTRAP: redpanda:9092
+    ACCESSRAG_S3_ENDPOINT_URL: http://minio:9000
+    ACCESSRAG_AWS_REGION: us-east-1
+    AWS_ACCESS_KEY_ID: minioadmin
+    AWS_SECRET_ACCESS_KEY: minioadmin
+  restart: unless-stopped
+
+services:
+  migrate:
+    <<: *app
+    command: ["python", "-m", "accessrag.migrate"]
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      topics: {condition: service_completed_successfully}
+      minio: {condition: service_started}
+
+  ingest-worker:
+    <<: *app
+    command: ["python", "-m", "accessrag.ingest.worker"]
+    deploy:
+      replicas: 2   # same consumer group: Kafka splits the partitions between them
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      topics: {condition: service_completed_successfully}
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: accessrag
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+  redpanda:
+    image: redpandadata/redpanda:v24.2.7
+    command: >
+      redpanda start --overprovisioned --smp 1 --memory 512M
+      --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["19092:19092"]
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "health", "--exit-when-healthy"]
+      interval: 5s
+
+  topics:
+    image: redpandadata/redpanda:v24.2.7
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - >
+        rpk -X brokers=redpanda:9092 topic create documents.events -p 6 || true;
+        rpk -X brokers=redpanda:9092 topic create documents.events.dlq -p 1 || true
+    depends_on:
+      redpanda: {condition: service_healthy}
+
+  minio:
+    image: minio/minio:RELEASE.2024-11-07T00-52-20Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    ports: ["9000:9000", "9001:9001"]
