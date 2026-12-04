@@ -22,6 +22,8 @@ Q: How fast must a SEV1 page be acknowledged?
   Kavya (Finance)       [refused] I couldn't find this in the documents you have access to.  (sources: -)
 ```
 
+**Measured:** in a fuzz test of 1,000 documents across 8 groups and 2 tenants, 1,000 queries as users with random group memberships returned 9,969 chunks with **0 ACL leaks and 0 tenant leaks**. A full scan of 5,037 stored chunks found **0 raw PII**. Hybrid search p95 was 8.8 ms. Method and caveats are in [docs/results.md](docs/results.md).
+
 These answers are extractive because no LLM key was set. With a Groq or Gemini key, the answers are generated, and every claim is cited.
 
 ---

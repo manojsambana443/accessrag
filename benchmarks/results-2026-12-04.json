@@ -1,0 +1,16 @@
+{
+  "documents": 1000,
+  "tenants": 2,
+  "chunks": 5037,
+  "pii_redactions": 3243,
+  "chunks_with_raw_pii": 0,
+  "ingest_docs_per_s": 80.4,
+  "queries": 1000,
+  "chunks_returned": 9969,
+  "queries_with_no_visible_result": 1,
+  "acl_leaks": 0,
+  "tenant_leaks": 0,
+  "search_ms_p50": 5.0,
+  "search_ms_p95": 8.8,
+  "embedder": "hashing (deterministic, no model inference)"
+}
