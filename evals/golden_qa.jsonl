@@ -1,0 +1,22 @@
+{"id": "q01", "question": "How many days of paid annual leave do I get per year?", "groups": ["all-employees", "engineering"], "expected_doc": "leave-policy"}
+{"id": "q02", "question": "How many unused leave days can I carry forward to next year?", "groups": ["all-employees"], "expected_doc": "leave-policy"}
+{"id": "q03", "question": "Do I need a medical certificate for sick leave?", "groups": ["all-employees", "finance"], "expected_doc": "leave-policy"}
+{"id": "q04", "question": "How many weeks of parental leave does a non-birthing parent get?", "groups": ["all-employees", "engineering"], "expected_doc": "leave-policy"}
+{"id": "q05", "question": "What is the hotel limit per night in Hyderabad?", "groups": ["all-employees"], "expected_doc": "travel-reimbursement"}
+{"id": "q06", "question": "What is the deadline for submitting expense claims?", "groups": ["all-employees", "engineering"], "expected_doc": "travel-reimbursement"}
+{"id": "q07", "question": "Can I book premium economy on an international flight?", "groups": ["all-employees", "finance"], "expected_doc": "travel-reimbursement"}
+{"id": "q08", "question": "What is the minimum password length?", "groups": ["all-employees"], "expected_doc": "security-policy"}
+{"id": "q09", "question": "How quickly must a lost laptop be reported?", "groups": ["all-employees", "engineering"], "expected_doc": "security-policy"}
+{"id": "q10", "question": "Where can customer personal data be stored?", "groups": ["all-employees", "hr"], "expected_doc": "security-policy"}
+{"id": "q11", "question": "What is the salary band for an L3 senior engineer?", "groups": ["all-employees", "hr"], "expected_doc": "compensation-bands-2026"}
+{"id": "q12", "question": "What is the salary band for an L3 senior engineer?", "groups": ["all-employees", "engineering"], "expected_doc": null}
+{"id": "q13", "question": "What is the 2026 increment budget?", "groups": ["all-employees", "hr"], "expected_doc": "compensation-bands-2026"}
+{"id": "q14", "question": "What is the 2026 increment budget?", "groups": ["all-employees"], "expected_doc": null}
+{"id": "q15", "question": "What is the Q4 revenue forecast?", "groups": ["all-employees", "finance"], "expected_doc": "q4-forecast"}
+{"id": "q16", "question": "What is the Q4 revenue forecast?", "groups": ["all-employees", "engineering"], "expected_doc": null}
+{"id": "q17", "question": "What are the main risks to Q4 revenue?", "groups": ["all-employees", "finance"], "expected_doc": "q4-forecast"}
+{"id": "q18", "question": "How fast must a SEV1 page be acknowledged?", "groups": ["all-employees", "engineering"], "expected_doc": "oncall-handbook"}
+{"id": "q19", "question": "How fast must a SEV1 page be acknowledged?", "groups": ["all-employees", "finance"], "expected_doc": null}
+{"id": "q20", "question": "How much is on-call pay for a weekend day?", "groups": ["all-employees", "engineering"], "expected_doc": "oncall-handbook"}
+{"id": "q21", "question": "What is on the office cafeteria menu this week?", "groups": ["all-employees", "engineering"], "expected_doc": null}
+{"id": "q22", "question": "Who handles payroll queries?", "groups": ["all-employees", "hr"], "expected_doc": "compensation-bands-2026"}

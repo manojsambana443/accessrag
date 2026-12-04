@@ -1,0 +1,8 @@
+[
+  {"file": "leave-policy.md", "doc_id": "leave-policy", "title": "Leave Policy (India)", "acl_groups": ["all-employees"]},
+  {"file": "travel-reimbursement.md", "doc_id": "travel-reimbursement", "title": "Travel and Expense Reimbursement Policy", "acl_groups": ["all-employees"]},
+  {"file": "security-policy.md", "doc_id": "security-policy", "title": "Information Security Policy", "acl_groups": ["all-employees"]},
+  {"file": "compensation-bands-2026.md", "doc_id": "compensation-bands-2026", "title": "Compensation Bands 2026", "acl_groups": ["hr"]},
+  {"file": "q4-forecast.md", "doc_id": "q4-forecast", "title": "Q4 FY2026 Revenue Forecast", "acl_groups": ["finance", "leadership"]},
+  {"file": "oncall-handbook.md", "doc_id": "oncall-handbook", "title": "Engineering On-Call Handbook", "acl_groups": ["engineering"]}
+]
